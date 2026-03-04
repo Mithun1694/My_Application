@@ -1,0 +1,334 @@
+[
+  {
+    "id": "comprehensive_phishing",
+    "title": "Corporate Phishing Attack",
+    "description": "An advanced phishing campaign targeting executive leadership and financial departments.",
+    "type": "Phishing",
+    "initialStepId": "q1",
+    "steps": {
+      "q1": {
+        "id": "q1",
+        "text": "1/10: Multiple users report an email about 'Mandatory HR Policy Update'. Your first move?",
+        "choices": [
+          {"text": "Ignore until more reports arrive", "nextStepId": "fail_late", "scoreImpact": 0},
+          {"text": "Isolate the email in the mail gateway", "nextStepId": "q2", "scoreImpact": 10},
+          {"text": "Delete all matching emails immediately", "nextStepId": "q2", "scoreImpact": 5}
+        ]
+      },
+      "q2": {
+        "id": "q2",
+        "text": "2/10: Analysis shows the link leads to a credential harvesting site. What next?",
+        "choices": [
+          {"text": "Only warn the users who reported it", "nextStepId": "q3", "scoreImpact": 0},
+          {"text": "Reset passwords of reporting users", "nextStepId": "q3", "scoreImpact": 5},
+          {"text": "Block the domain at the firewall/DNS level", "nextStepId": "q3", "scoreImpact": 10}
+        ]
+      },
+      "q3": {
+        "id": "q3",
+        "text": "3/10: Log analysis shows 15 users clicked the link before it was blocked. Action?",
+        "choices": [
+          {"text": "Send a 'Don't click links' email to them", "nextStepId": "q4", "scoreImpact": 0},
+          {"text": "Scan their machines for malware", "nextStepId": "q4", "scoreImpact": 5},
+          {"text": "Force password reset & enable MFA for them", "nextStepId": "q4", "scoreImpact": 10}
+        ]
+      },
+      "q4": {
+        "id": "q4",
+        "text": "4/10: One user is found to have entered credentials. Their account is active from a foreign IP.",
+        "choices": [
+          {"text": "Monitor account for a few hours", "nextStepId": "q5", "scoreImpact": 0},
+          {"text": "Disable the account and revoke active sessions", "nextStepId": "q5", "scoreImpact": 15},
+          {"text": "Change password only", "nextStepId": "q5", "scoreImpact": 0}
+        ]
+      },
+      "q5": {
+        "id": "q5",
+        "text": "5/10: The attacker used the account to email the CFO. What now?",
+        "choices": [
+          {"text": "Delete the sent email silently", "nextStepId": "q6", "scoreImpact": 0},
+          {"text": "Watch CFO's inbox", "nextStepId": "q6", "scoreImpact": 0},
+          {"text": "Alert CFO and verify no financial impact", "nextStepId": "q6", "scoreImpact": 10}
+        ]
+      },
+      "q6": {
+        "id": "q6",
+        "text": "6/10: CFO reports they almost shared wire transfer details. You must...",
+        "choices": [
+          {"text": "Tell CFO to be more careful", "nextStepId": "q7", "scoreImpact": 0},
+          {"text": "Implement stricter DMARC/SPF policies", "nextStepId": "q7", "scoreImpact": 10},
+          {"text": "Run a simulation phishing test", "nextStepId": "q7", "scoreImpact": 5}
+        ]
+      },
+      "q7": {
+        "id": "q7",
+        "text": "7/10: Threat Intelligence links this to a known APT group. Strategy change?",
+        "choices": [
+          {"text": "Handle it internally to save costs", "nextStepId": "q8", "scoreImpact": 0},
+          {"text": "Engage third-party Incident Response experts", "nextStepId": "q8", "scoreImpact": 10},
+          {"text": "Re-image all affected machines", "nextStepId": "q8", "scoreImpact": 5}
+        ]
+      },
+      "q8": {
+        "id": "q8",
+        "text": "8/10: Legal asks if any PII was accessed. How to verify?",
+        "choices": [
+          {"text": "Ask the user what they did", "nextStepId": "q9", "scoreImpact": 0},
+          {"text": "Comprehensive log audit of file access", "nextStepId": "q9", "scoreImpact": 10},
+          {"text": "Assume no data loss if no alerts fired", "nextStepId": "q9", "scoreImpact": 0}
+        ]
+      },
+      "q9": {
+        "id": "q9",
+        "text": "9/10: The incident is contained. Final technical step?",
+        "choices": [
+          {"text": "Update the employee handbook", "nextStepId": "q10", "scoreImpact": 5},
+          {"text": "Do nothing, it's over", "nextStepId": "q10", "scoreImpact": 0},
+          {"text": "Patch vulnerabilities in the mail server", "nextStepId": "q10", "scoreImpact": 10}
+        ]
+      },
+      "q10": {
+        "id": "q10",
+        "text": "10/10: Incident Report time. Who gets the executive summary?",
+        "choices": [
+          {"text": "IT Department only", "nextStepId": "success", "scoreImpact": 0},
+          {"text": "Publicly on company website", "nextStepId": "success", "scoreImpact": 0},
+          {"text": "Board of Directors and C-Suite", "nextStepId": "success", "scoreImpact": 10}
+        ]
+      },
+      "success": {
+        "id": "success",
+        "text": "Scenario Complete: You managed a complex phishing attack and prevented financial loss.",
+        "isTerminal": true,
+        "finalScoreImpact": 20,
+        "feedback": "Phishing response requires technical blocking, account isolation, and executive communication."
+      },
+      "fail_late": {
+        "id": "fail_late",
+        "text": "Scenario Terminated: The delay allowed the attacker to exfiltrate the entire payroll database.",
+        "isTerminal": true,
+        "finalScoreImpact": 0,
+        "feedback": "Speed is essential in incident response. Early isolation prevents data exfiltration."
+      }
+    }
+  },
+  {
+    "id": "ransomware_expanded",
+    "title": "Major Ransomware Outbreak",
+    "description": "A destructive ransomware variant is spreading through the corporate network via an unpatched vulnerability.",
+    "type": "Ransomware",
+    "initialStepId": "q1",
+    "steps": {
+      "q1": {
+        "id": "q1",
+        "text": "1/10: Multiple servers report disk errors and encrypted files. Immediate action?",
+        "choices": [
+          {"text": "Shut down all servers immediately", "nextStepId": "q2", "scoreImpact": 5},
+          {"text": "Run antivirus scan on all servers", "nextStepId": "q2", "scoreImpact": 0},
+          {"text": "Isolate affected network segments", "nextStepId": "q2", "scoreImpact": 15}
+        ]
+      },
+      "q2": {
+        "id": "q2",
+        "text": "2/10: The ransomware is identified as a new variant. No known decryptor exists.",
+        "choices": [
+          {"text": "Immediately wipe infected machines", "nextStepId": "q3", "scoreImpact": 0},
+          {"text": "Preserve memory/logs for forensic analysis", "nextStepId": "q3", "scoreImpact": 10},
+          {"text": "Contact the attackers for a sample key", "nextStepId": "q3", "scoreImpact": 0}
+        ]
+      },
+      "q3": {
+        "id": "q3",
+        "text": "3/10: Backup systems are found to be partially affected. Strategy?",
+        "choices": [
+          {"text": "Attempt to restore from the latest cloud backup", "nextStepId": "q4", "scoreImpact": 5},
+          {"text": "Identify and verify offline/immutable backups", "nextStepId": "q4", "scoreImpact": 15},
+          {"text": "Panic and pay the ransom note", "nextStepId": "fail_pay", "scoreImpact": 0}
+        ]
+      },
+      "q4": {
+        "id": "q4",
+        "text": "4/10: The ransomware uses a zero-day SMB exploit. How to stop further spread?",
+        "choices": [
+          {"text": "Install Windows updates on uninfected hosts", "nextStepId": "q5", "scoreImpact": 5},
+          {"text": "Disable SMBv1/v2 across the domain", "nextStepId": "q5", "scoreImpact": 10},
+          {"text": "Disconnect the main internet uplink", "nextStepId": "q5", "scoreImpact": 0}
+        ]
+      },
+      "q5": {
+        "id": "q5",
+        "text": "5/10: Executive leadership asks for an ETA on recovery.",
+        "choices": [
+          {"text": "Promise 100% recovery within 2 hours", "nextStepId": "q6", "scoreImpact": 0},
+          {"text": "Refuse to give any timeline", "nextStepId": "q6", "scoreImpact": 0},
+          {"text": "Provide a realistic range based on restore speed", "nextStepId": "q6", "scoreImpact": 10}
+        ]
+      },
+      "q6": {
+        "id": "q6",
+        "text": "6/10: Public relations asks if we should notify customers.",
+        "choices": [
+          {"text": "Keep it secret as long as possible", "nextStepId": "q7", "scoreImpact": 0},
+          {"text": "Issue a public apology immediately", "nextStepId": "q7", "scoreImpact": 0},
+          {"text": "Consult legal/regulatory requirements first", "nextStepId": "q7", "scoreImpact": 10}
+        ]
+      },
+      "q7": {
+        "id": "q7",
+        "text": "7/10: A local workstation is found to be the 'Patient Zero'. Forensic priority?",
+        "choices": [
+          {"text": "Clean the machine and return to user", "nextStepId": "q8", "scoreImpact": 0},
+          {"text": "Identify the user's recent web history", "nextStepId": "q8", "scoreImpact": 5},
+          {"text": "Extract and analyze the malicious binary", "nextStepId": "q8", "scoreImpact": 10}
+        ]
+      },
+      "q8": {
+        "id": "q8",
+        "text": "8/10: The attackers threaten to leak exfiltrated data. Response?",
+        "choices": [
+          {"text": "Pay to stop the leak", "nextStepId": "q9", "scoreImpact": 0},
+          {"text": "Identify what data was likely exfiltrated", "nextStepId": "q9", "scoreImpact": 10},
+          {"text": "Ignore the threat", "nextStepId": "q9", "scoreImpact": 0}
+        ]
+      },
+      "q9": {
+        "id": "q9",
+        "text": "9/10: Recovery is 70% complete. What is the priority for the 30%?",
+        "choices": [
+          {"text": "Employee personal folders", "nextStepId": "q10", "scoreImpact": 0},
+          {"text": "Mission-critical customer databases", "nextStepId": "q10", "scoreImpact": 10},
+          {"text": "Historical archiving servers", "nextStepId": "q10", "scoreImpact": 0}
+        ]
+      },
+      "q10": {
+        "id": "q10",
+        "text": "10/10: Incident Post-Mortem. Top recommendation?",
+        "choices": [
+          {"text": "Buy a more expensive Antivirus", "nextStepId": "success", "scoreImpact": 0},
+          {"text": "Hire more IT staff", "nextStepId": "success", "scoreImpact": 5},
+          {"text": "Implement a 'Defense in Depth' architecture", "nextStepId": "success", "scoreImpact": 15}
+        ]
+      },
+      "success": {
+        "id": "success",
+        "text": "Scenario Complete: You contained the outbreak and recovered from backups.",
+        "isTerminal": true,
+        "finalScoreImpact": 25,
+        "feedback": "Ransomware recovery depends on isolation, zero-day mitigation, and validated backups."
+      },
+      "fail_pay": {
+        "id": "fail_pay",
+        "text": "Scenario Terminated: Paying the ransom encouraged more attacks, and the keys didn't work.",
+        "isTerminal": true,
+        "finalScoreImpact": 0,
+        "feedback": "FBI/Law enforcement generally advise against paying ransoms as it funds further crime."
+      }
+    }
+  },
+  {
+    "id": "worm_outbreak",
+    "title": "Rapid Worm Outbreak",
+    "description": "A high-speed self-propagating worm is spreading through internal workstations. Act fast to contain it.",
+    "type": "Malware",
+    "initialStepId": "q1",
+    "steps": {
+      "q1": {
+        "id": "q1",
+        "text": "1/10: Help desk reports multiple PCs becoming unresponsive simultaneously. Initial triage?",
+        "choices": [
+          {"text": "Scan the network for unusual traffic patterns", "nextStepId": "q2", "scoreImpact": 15},
+          {"text": "Reboot the affected machines", "nextStepId": "q2", "scoreImpact": 0},
+          {"text": "Check recent Windows update logs", "nextStepId": "q2", "scoreImpact": 5}
+        ]
+      },
+      "q2": {
+        "id": "q2",
+        "text": "2/10: Traffic analysis reveals massive internal probes on port 445. What is this?",
+        "choices": [
+          {"text": "A network-based worm propagating", "nextStepId": "q3", "scoreImpact": 15},
+          {"text": "Standard file sharing activity", "nextStepId": "q3", "scoreImpact": 0},
+          {"text": "A misconfigured backup job", "nextStepId": "q3", "scoreImpact": 5}
+        ]
+      },
+      "q3": {
+        "id": "q3",
+        "text": "3/10: The worm is using the 'EternalBlue' exploit. Priority action?",
+        "choices": [
+          {"text": "Isolate the infected VLANs", "nextStepId": "q4", "scoreImpact": 15},
+          {"text": "Alert the users to change passwords", "nextStepId": "q4", "scoreImpact": 0},
+          {"text": "Update the antivirus definitions", "nextStepId": "q4", "scoreImpact": 10}
+        ]
+      },
+      "q4": {
+        "id": "q4",
+        "text": "4/10: VLAN isolation stopped the spread to the Data Center, but the Office floor is 40% infected.",
+        "choices": [
+          {"text": "Disable internal Wi-Fi and Ethernet ports", "nextStepId": "q5", "scoreImpact": 15},
+          {"text": "Instruct all users to go home", "nextStepId": "q5", "scoreImpact": 0},
+          {"text": "Wait for the antivirus to catch up", "nextStepId": "q5", "scoreImpact": 5}
+        ]
+      },
+      "q5": {
+        "id": "q5",
+        "text": "5/10: You've identified the malicious binary. What's the next step?",
+        "choices": [
+          {"text": "Create a custom IOC to block the file hash", "nextStepId": "q6", "scoreImpact": 15},
+          {"text": "Upload it to a public malware sandbox", "nextStepId": "q6", "scoreImpact": 5},
+          {"text": "Delete it from the one machine you have access to", "nextStepId": "q6", "scoreImpact": 0}
+        ]
+      },
+      "q6": {
+        "id": "q6",
+        "text": "6/10: The worm is trying to contact a Command & Control (C2) server. Action?",
+        "choices": [
+          {"text": "Block the C2 domain/IP at the edge firewall", "nextStepId": "q7", "scoreImpact": 15},
+          {"text": "Monitor the connection for data exfiltration", "nextStepId": "q7", "scoreImpact": 5},
+          {"text": "Do nothing, the network is already internal", "nextStepId": "q7", "scoreImpact": 0}
+        ]
+      },
+      "q7": {
+        "id": "q7",
+        "text": "7/10: Patch MS17-010 is missing across the organization. How to deploy?",
+        "choices": [
+          {"text": "Push the emergency patch via GPO/SCCM", "nextStepId": "q8", "scoreImpact": 15},
+          {"text": "Ask users to check for updates manually", "nextStepId": "q8", "scoreImpact": 0},
+          {"text": "Hire temporary staff to patch each machine", "nextStepId": "q8", "scoreImpact": 5}
+        ]
+      },
+      "q8": {
+        "id": "q8",
+        "text": "8/10: 80% of machines are patched. Some legacy systems cannot be patched.",
+        "choices": [
+          {"text": "Place unpatchable systems in a locked-down VLAN", "nextStepId": "q9", "scoreImpact": 15},
+          {"text": "Leave them as is and hope for the best", "nextStepId": "q9", "scoreImpact": 0},
+          {"text": "Decommission the legacy systems immediately", "nextStepId": "q9", "scoreImpact": 10}
+        ]
+      },
+      "q9": {
+        "id": "q9",
+        "text": "9/10: The outbreak is receding. What is the cleanup priority?",
+        "choices": [
+          {"text": "Forensic re-imaging of all compromised hosts", "nextStepId": "q10", "scoreImpact": 15},
+          {"text": "Run a simple antivirus 'quick scan'", "nextStepId": "q10", "scoreImpact": 5},
+          {"text": "No cleanup needed, the worm is dead", "nextStepId": "q10", "scoreImpact": 0}
+        ]
+      },
+      "q10": {
+        "id": "q10",
+        "text": "10/10: Long-term prevention. What is the most effective control?",
+        "choices": [
+          {"text": "Zero Trust Network Access (ZTNA)", "nextStepId": "success", "scoreImpact": 15},
+          {"text": "Stronger user passwords", "nextStepId": "success", "scoreImpact": 5},
+          {"text": "Annual phishing training", "nextStepId": "success", "scoreImpact": 0}
+        ]
+      },
+      "success": {
+        "id": "success",
+        "text": "Scenario Complete: You contained the worm through network isolation and emergency patching.",
+        "isTerminal": true,
+        "finalScoreImpact": 20,
+        "feedback": "Worm response requires rapid network-level containment followed by automated host patching."
+      }
+    }
+  }
+]
